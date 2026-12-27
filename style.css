@@ -1,0 +1,133 @@
+/** hi1= orangish highlight
+    red= red highlight
+    hi2= yellow highlight
+    ita= italic font
+    hi3= icy blue
+    bold= bold font
+    h0= sub-heading
+    hs= sub-sub-heading
+**/
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #ffffff;
+    color: #0c0c0c;
+}
+
+body {
+    padding-top: 80px;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-family: "Bodoni MT", serif;
+}
+
+r{
+    background-color: #ff004c76;
+}
+
+.content h1 {
+    font-size: 30px;
+}
+
+.content hs{
+    display: block;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #666;
+
+}
+
+.content h0 {
+    font-size: 20px;
+    font-weight: bold;
+    padding-bottom: 1rem;
+    display: block;
+    text-align: center;
+}
+
+.content {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 40px;
+    box-sizing: border-box;
+}
+
+.content p {
+    margin: 0.9rem 0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.content hi3 {
+    background-color: #66abff4a;
+}
+
+.content bold {
+    font-size: 45px;
+    font-weight: 600;
+}
+
+.content hi2 {
+    font-weight: bolder;
+    background-color: rgb(250, 224, 193);
+    font-size: 18px;
+}
+
+.content hi1 {
+    background-color: #ffd1db;
+}
+
+.content ita {
+    font-style: italic;
+    font-size: 18px;
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #d45c7c;
+}
+
+.tagline {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 20px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+}

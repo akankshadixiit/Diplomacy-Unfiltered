@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Diplomacy Unfiltered</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding-top: 78px;
+      font-family: "Segoe UI", sans-serif;
+      background: #fcf5f0;
+      color: #26221f;
+    }
+
+    header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px clamp(20px, 5vw, 64px);
+      background: rgba(252, 249, 246, 0.94);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 12px rgba(0, 0, 0, 0.07);
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: "Bodoni MT", Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #39332f;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: #c14969;
+    }
+
+    .tagline {
+      margin: 0 auto;
+      padding: 56px 20px 24px;
+      color: #766b64;
+      font-family: Georgia, serif;
+      font-size: clamp(17px, 2.2vw, 21px);
+      font-style: italic;
+      text-align: center;
+    }
+
+    .masonry {
+      display: grid;
+      grid-auto-rows: minmax(300px, auto);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px clamp(20px, 5vw, 64px) 64px;
+    }
+
+    .post-link {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .post-card {
+      position: relative;
+      display: flex;
+      min-height: 300px;
+      overflow: hidden;
+      align-items: flex-end;
+      border-radius: 18px;
+      background: #e7ddd4;
+      isolation: isolate;
+      box-shadow: 0 5px 18px rgba(55, 39, 31, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .post-link:hover .post-card,
+    .post-link:focus-visible .post-card {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(55, 39, 31, 0.18);
+    }
+
+    .post-link:focus-visible {
+      border-radius: 18px;
+      outline: 3px solid #c14969;
+      outline-offset: 4px;
+    }
+
+    .post-card.tall {
+      grid-row: span 2;
+      min-height: 620px;
+    }
+
+    .post-card.wide {
+      grid-column: span 2;
+    }
+
+    .post-card.is-coming-soon {
+      cursor: default;
+    }
+
+    .post-image {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .post-link:hover .post-image,
+    .post-link:focus-visible .post-image {
+      transform: scale(1.035);
+    }
+
+    .post-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(20px, 3vw, 32px);
+      background: linear-gradient(180deg, rgba(17, 15, 14, 0.02) 18%, rgba(17, 15, 14, 0.78) 100%);
+    }
+
+    .post-content {
+      color: #fff;
+    }
+
+    .post-content h2 {
+      margin: 0 0 9px;
+      font-family: "Bodoni MT", Georgia, serif;
+      font-size: clamp(20px, 2vw, 25px);
+      line-height: 1.2;
+    }
+
+    .post-content p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .post-status {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      background: rgba(24, 21, 20, 0.32);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 22px 20px 30px;
+      color: #766b64;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 1000px) {
+      .masonry {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-top: 100px;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 18px;
+      }
+
+      header h1 {
+        font-size: 21px;
+      }
+
+      nav {
+        gap: 24px;
+      }
+
+      nav a {
+        font-size: 14px;
+      }
+
+      .tagline {
+        padding: 38px 20px 16px;
+      }
+
+      .masonry {
+        grid-auto-rows: minmax(290px, auto);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 20px 18px 44px;
+      }
+
+      .post-card.tall,
+      .post-card.wide {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: 290px;
+      }
+
+      .post-content h2 {
+        font-size: 21px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>diplomacy unfiltered</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="blog.html">Blogs</a>
+    <a href="socials.html">About</a>
+  </nav>
+</header>
+
+<main>
+<p class="tagline">short notes, long thoughts, and pixels from the field</p>
+
+<section class="masonry" aria-label="Blog posts">
+  
+  <a href="post.html?post=conference-diaries" class="post-link">
+  <article class="post-card tall is-coming-soon" aria-label="Conference Diaries, coming soon">
+    <img src="assets(img)/conference.jpg" alt="" class="post-image">
+    <div class="post-overlay">
+      <div class="post-content">
+        <span class="post-status">Coming soon</span>
+        <h2>Conference Diaries</h2>
+        <p>what happens behind the scenes</p>
+      </div>
+    </div>
+  </article>
+  </a>
+
+  <a href="post.html?post=fem-diary" class="post-link">
+    <article class="post-card">
+      <img src="assets(img)/education.jpg" alt="" class="post-image">
+      <div class="post-overlay">
+        <div class="post-content">
+          <span class="post-status">Read the story</span>
+          <h2>The Fem Diary</h2>
+          <p>ambition, identity, and finding your own voice</p>
+        </div>
+      </div>
+    </article>
+  </a>
+
+  <a href="post.html?post=tech-matters" class="post-link">
+    <article class="post-card wide">
+      <img src="assets(img)/techplomacy.jpg" alt="" class="post-image">
+      <div class="post-overlay">
+        <div class="post-content">
+          <span class="post-status">Read the story</span>
+          <h2>Why Tech Actually Matters in Diplomacy</h2>
+          <p>isn't it obvious? but yeah, let's talk about it</p>
+        </div>
+      </div>
+    </article>
+  </a>
+
+  <a href="post.html?post=presenting-scared" class="post-link">
+    <article class="post-card">
+      <img src="assets(img)/scared.jpg" alt="" class="post-image">
+      <div class="post-overlay">
+        <div class="post-content">
+          <span class="post-status">Read the story</span>
+          <h2>Presenting Scared</h2>
+          <p>anxiety is the secret ingredient</p>
+        </div>
+      </div>
+    </article>
+  </a>
+
+    <a href="post.html?post=ai-policies" class="post-link">
+   <article class="post-card tall" aria-label="The AI Question, coming soon">
+    <img src="assets(img)/aiim.jpg" alt="" class="post-image">
+    <div class="post-overlay">
+      <div class="post-content">
+        <span class="post-status">Read the story</span>
+        <h2>The AI Question</h2>
+        <p>What happens when different worlds try to control the same technology?</p>
+      </div>
+    </div>
+  </article>
+</a>
+  <a href="post.html?post=chips-and-dips" class="post-link">
+  <article class="post-card wide is-coming-soon" aria-label="Chips and Dips: India-Taiwan, coming soon">
+    <img src="assets(img)/chip.jpg" alt="" class="post-image">
+    <div class="post-overlay">
+      <div class="post-content">
+        <span class="post-status">Coming soon</span>
+        <h2>Chips and Dips: India-Taiwan</h2>
+        <p>what they don't tell you in interviews</p>
+      </div>
+    </div>
+  </article>
+  </a>
+
+  <a href="post.html?post=coffee-thoughts" class="post-link">
+  <article class="post-card is-coming-soon" aria-label="Coffee Thoughts, coming soon">
+    <img src="assets(img)/coffee thoughts.jpg" alt="" class="post-image">
+    <div class="post-overlay">
+      <div class="post-content">
+        <span class="post-status">Coming soon</span>
+        <h2>Coffee Thoughts</h2>
+        <p>unfiltered takes at 2 in the morning</p>
+      </div>
+    </div>
+  </article>
+  </a>
+
+
+  <a href="post.html?post=why-am-i-still-going" class="post-link">
+  <article class="post-card wide is-coming-soon" aria-label="Why I'm Still Going, coming soon">
+    <img src="assets(img)/why am I continuing.jpg" alt="" class="post-image">
+    <div class="post-overlay">
+      <div class="post-content">
+        <span class="post-status">Coming soon</span>
+        <h2>Why I'm Still Going</h2>
+        <p>the weird experimental stuff keeps me going. Don't believe? 
+          Well then does munching ants as a baby counts? </p>
+      </div>
+    </div>
+  </article>
+  </a>
+
+  
+
+</section>
+</main>
+
+<footer>© 2026 Diplomacy Unfiltered · thoughts from someone still figuring it out</footer>
+</body>
+</html>

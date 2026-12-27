@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diplomacy Unfiltered</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h2 id="post-title">Diplomacy Unfiltered</h2>
+    </header>
+    <main class="content" id="content" aria-live="polite"></main>
+
+    <script>
+        const postTitles = {
+            "fem-diary": "The Fem Diary",
+            "tech-matters": "Why Tech Actually Matters in Diplomacy",
+            "presenting-scared": "Presenting Scared",
+            "ai-policies": "The AI Question",
+            "why-am-i-still-going": "Why I'm Still Going",
+            "coffee-thoughts": "Coffee Thoughts",
+            "conference-diaries": "Conference Diaries",
+            "chips-and-dips": "Chips and Dips: India-Taiwan"
+        };
+        const post = new URLSearchParams(window.location.search).get("post");
+        const content = document.getElementById("content");
+        const title = document.getElementById("post-title");
+
+        if (!post || !Object.prototype.hasOwnProperty.call(postTitles, post)) {
+            document.title = "Post not found | Diplomacy Unfiltered";
+            title.textContent = "Post not found";
+            content.textContent = "Choose a post from the blog page.";
+        } else {
+            const postTitle = postTitles[post];
+            document.title = `${postTitle} | Diplomacy Unfiltered`;
+            title.textContent = postTitle;
+
+            const postStylesheet = document.createElement("link");
+            postStylesheet.rel = "stylesheet";
+            postStylesheet.href = `posts/${post}.css`;
+            postStylesheet.onerror = () => {
+                console.warn(`Optional stylesheet unavailable: ${postStylesheet.href}`);
+                postStylesheet.remove();
+            };
+            document.head.appendChild(postStylesheet);
+
+            fetch(`posts/${post}.html`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Request failed with status ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(html => {
+                    content.innerHTML = html;
+                })
+                .catch(error => {
+                    console.error(`Unable to load post "${post}".`, error);
+                    content.textContent = "This post could not be loaded. Please try again later.";
+                });
+        }
+    </script>
+</body>
+</html>
